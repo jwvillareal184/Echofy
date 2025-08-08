@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Libre+Franklin:ital,wght@0,100..900;1,100..900&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Special+Gothic+Expanded+One&display=swap');
+
+:root {
+  --Color1: #1F2544;
+  --Color2: #474F7A;
+  --Color3: #FFD0EC;
+  --Color4: #81689D;
+} 
+  
+  * {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.nav-container {
+  background-color: var(--Color1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px; 
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 1200px;
+  
+}
+
+.logo-name {
+  font-family: "Fredoka", sans-serif;
+  font-weight: bold;
+  font-size: 36px;
+  color: var(--Color3);
+}
+
+.btn-add-comment {
+  background-color: var(--Color2);
+  color: var(--Color3);
+  border: none;
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  flex-wrap: nowrap;
+}
+
+.btn-add-comment:hover {
+  background-color: var(--Color3);
+  color: var(--Color2);
+  border: 2px solid var(--Color2);
+  transform: scale(1.03);
+  
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.exit-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.add-comment-header-container, .icons-containers-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap:5px;
+}
+
+.new-comment-header-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-wrapper,
+.textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.comment-textarea {
+  width: 95%;
+  height: 100px;
+  resize: vertical;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--Color2);
+  transition: all 0.2s ease;
+}
+
+.comment-input-title {
+  width: 95%;
+  height: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid var(--Color2);
+  transition: all 0.2s ease;
+}
+
+.comment-input-title:hover, .comment-textarea:hover {
+  border: 1px solid var(--Color1);
+}
+
+.comment-input-title:focus, .comment-textarea:focus {
+  outline: none;
+  transform: scale(1.03);
+}
+
+.char-count {
+  margin: 5px;
+  color: var(--Color1);
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-buttons button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-buttons button[type="button"] {
+  background-color: var(--Color4);
+  color: var(--Color1);
+  transition: all 0.2s ease;
+}
+
+.modal-buttons button[type="button"]:hover {
+  background-color: var(--Color1);
+  color: var(--Color4);
+  transform: scale(1.03);
+}
+
+.modal-buttons button[type="submit"], .sort-btn {
+  background-color: var(--Color1);
+  color: var(--Color3);
+  transition: all 0.2s ease;
+}
+
+.modal-buttons button[type="submit"]:hover ,  .sort-btn:hover{
+  background-color: var(--Color3);
+  color: var(--Color1);
+  transform: scale(1.03);
+  border: 1px solid var(--Color1);
+}
+
+.main-header-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.main-header {
+  font-family: "Fredoka", sans-serif;
+  font-weight: bold;
+  font-size: 36px;
+  color: var(--Color1);
+}
+
+.comments-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  flex-direction: column;
+
+}
+
+.btn-container{
+  margin: 5px;
+  height: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.comments-header {
+  font-family: "Fredoka", sans-serif;
+  font-weight: bold;
+  font-size: 24px;
+  color: var(--Color1);
+ 
+}
+
+.comment-title-container {
+  margin-right: 15px;
+}
+
+.comment-title {
+  font-family: "Fredoka", sans-serif;
+  font-weight: bold;
+  font-size: 20px;
+  color: var(--Color3);
+  
+}
+
+.comment-timestamp-container, .comment-content-container {
+  margin-bottom: 5px;
+}
+
+.comment-text, .comment-timestamp {
+  font-family: "Arial", sans-serif;
+  color: var(--Color3);
+}
+
+.emoji-picker-container {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  max-width: 90vw; 
+  max-height: 90vh; 
+  overflow: auto;   
+}
+
+
+.icons-containers-btn {
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  width: 60px;
+}
+
+.btn-icon {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.icon {
+  color: var(--Color2);
+  width: 25px;
+  height: 25px;
+  transition: all 0.2s ease;
+}
+
+.icon:hover {
+  background-color: var(--Color2);
+  color: var(--Color4);
+  width: 25px;
+  height: 25px;
+  padding: 5px;
+  border-radius: 5px;
+  transform: scale(1.03);
+}
+
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+  margin: 10px;
+}
+
+.dropdown-toggle {
+  background-color: var(--Color1);
+  color: var(--Color3);
+  padding: 8px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  z-index: 1;
+  background-color: var(--Color3);
+  border: 1px solid var(--Color2);
+  border-radius: 4px;
+  padding: 4px 0;
+  min-width: 120px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  background-color: var(--Color2);
+}
+
+.captcha-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sticky-note-container{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.sticky-note {
+  flex: 0 0 calc(16.66% - 20px); /* 6 per row */
+  min-height: 180px;
+  padding: 15px;
+  background-color: #fff9c4;
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.15);
+  transform: rotate(var(--rotation, 0deg));
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  word-wrap: break-word;
+  transition: transform 0.2s ease-in-out;
+}
+.sticky-note:hover {
+  transform: scale(1.15);
+}
+
+.comment-actions {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.edit-btn,
+.delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+  color: var(--Color3);
+}
+
+.edit-btn:hover, .delete-btn:hover {
+  background-color: var(--Color4);
+  color: #4D869C;
+}
+
+.see-more-btn {
+  background: none;
+  border: none;
+  color: var(--Color4);
+  padding: 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+@media (max-width: 900px) {
+  .sticky-note {
+    flex: 0 0 calc(25% - 20px);
+  }
+}
+
+@media(max-width: 768px) {
+  .sticky-note {
+    flex: 0 0 calc(33.33% - 20px); 
+  }
+}
+
+@media(max-width: 500px) {
+  .sticky-note {
+    flex: 0 0 calc(50% - 20px); 
+  }
+}
