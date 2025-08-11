@@ -187,7 +187,7 @@ export default function CommentContainer() {
             </div>
                 <div className="captcha-container">
                 <ReCAPTCHA
-                    sitekey="6LcCIyArAAAAAHN0knH8DWD_3Z83usufAEu3Zn_Z"
+                    sitekey="6LfdwaErAAAAAGq-8EuVCVeMZz-mL1Z00EYF7KqK"
                     onChange={(token) => setCaptchaToken(token)}
                   />
                 </div>
